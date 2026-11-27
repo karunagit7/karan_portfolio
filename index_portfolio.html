@@ -2,6 +2,9 @@
 <html lang="en" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=bcc26b67-8fe2-4729-8044-e196c6fa3faa
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Karunakaran A — AMI/MDM & Smart Grid Engineer</title>
 
@@ -184,7 +187,7 @@
               id="hero-resume-btn"
               class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-emerald-500 text-slate-800 dark:text-slate-100 font-semibold text-sm sm:text-base transition-all"
             >
-              <i data-lucide="clipboard-list" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+              <i data-lucide="eye" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
               <span>View Resume</span>
             </button>
           </div>
@@ -760,60 +763,63 @@
     </div>
   </div>
 
-  <!-- Printable Resume Summary Modal -->
-  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
-    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl my-8 space-y-6">
-      <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
-        <div>
-          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">KARUNAKARAN A</h2>
-          <p class="text-sm font-medium text-emerald-600 dark:text-emerald-400">AMI/MDM &amp; Smart Grid Engineer &bull; Chennai, Tamil Nadu</p>
-          <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">karunakaran.a07@outlook.com &bull; +91 7904227167</p>
+  <!-- Resume PDF Viewer Modal -->
+  <div id="resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-3 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-5xl w-full h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight">Karunakaran A &mdash; Resume / CV</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">PDF Document View</p>
+          </div>
         </div>
-        <div class="flex items-center gap-2 no-print">
+        <div class="flex items-center gap-2">
           <a
             href="karunakaran_CV.pdf"
-            download="karunakaran_CV.pdf"
-            id="modal-download-cv-btn"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all"
+            title="Open PDF in new tab"
           >
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Download CV PDF</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+            <span>Open in New Tab</span>
           </a>
-          <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 text-xs font-semibold">
-            <i data-lucide="printer" class="w-4 h-4"></i>
-            <span>Print</span>
-          </button>
-          <button type="button" id="close-resume-modal" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-rose-500">
+          <button
+            type="button"
+            id="close-resume-modal"
+            class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-rose-500 dark:hover:text-rose-400 transition-all"
+            aria-label="Close resume viewer"
+          >
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
-      <div class="space-y-4 text-sm text-slate-700 dark:text-slate-300">
-        <div>
-          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold mb-1">Summary</h3>
-          <p>AMI/MDM professional with 3.5+ years of experience in Smart Metering and Utility IT projects. Experienced in SQL, PostgreSQL, Python, API testing, Postman, Swagger, data validation, and application troubleshooting.</p>
-        </div>
-
-        <div>
-          <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold mb-1">Experience</h3>
-          <ul class="space-y-2">
-            <li><strong>Fluentgrid Limited</strong> &mdash; Engineer (Feb 2026 &ndash; Present): AMI/MDM requirements, SQL/PostgreSQL data validation, Postman/Swagger API testing, Python multithreaded automation, SLA/DLP/BLP/EOB analysis, and UAT.</li>
-            <li><strong>Genus Power Infrastructure Ltd</strong> &mdash; Junior Engineer (May 2024 &ndash; Jan 2026): End-to-end AMI monitoring across Smart Meters, DCUs, HES, MDMS, MDAS, and Billing; SQL validation and RCA.</li>
-            <li><strong>CKK Energy Pvt Ltd (Client: Genus Power)</strong> &mdash; Junior Engineer (May 2023 &ndash; Apr 2024): Smart meter transmission analysis with MDMS, CMRI troubleshooting, and XML conversion for BCS.</li>
-          </ul>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold mb-1">Technical Stack</h3>
-            <p><strong>Platforms:</strong> HES, MDMS, MDAS, WFMS, CMRI, GitLab<br /><strong>Languages &amp; DB:</strong> SQL, PostgreSQL, Python, Java, JS<br /><strong>API &amp; Web:</strong> REST API, Postman, Swagger, JSON, XML, HTML, CSS, Bootstrap</p>
+      <!-- Embedded PDF Viewer -->
+      <div class="flex-1 w-full h-full bg-slate-100 dark:bg-slate-950 relative overflow-hidden">
+        <iframe
+          id="resume-pdf-frame"
+          src="karunakaran_CV.pdf#view=FitH"
+          class="w-full h-full border-0"
+          title="Karunakaran A Resume PDF"
+        >
+          <div class="h-full flex flex-col items-center justify-center p-6 text-center text-slate-600 dark:text-slate-300">
+            <p class="mb-3 text-sm">Your browser does not support direct PDF viewing.</p>
+            <a
+              href="karunakaran_CV.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow-md"
+            >
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+              <span>View Resume PDF</span>
+            </a>
           </div>
-          <div>
-            <h3 class="font-mono text-xs uppercase tracking-wider text-emerald-600 dark:text-emerald-400 font-bold mb-1">Education &amp; Credentials</h3>
-            <p><strong>B.E. Electrical &amp; Electronics Engineering</strong> (2019&ndash;2023)<br />M.A.M School of Engineering / Anna University<br />Full Stack Java (CODE 99) &bull; Infosys Springboard (Python, DS, ML, AI)</p>
-          </div>
-        </div>
+        </iframe>
       </div>
     </div>
   </div>
@@ -1034,6 +1040,9 @@
         const openResume = () => {
           resumeModal.classList.remove('hidden');
           resumeModal.classList.add('flex');
+          if (window.lucide) {
+            lucide.createIcons();
+          }
         };
         const closeResume = () => {
           resumeModal.classList.add('hidden');
@@ -1075,7 +1084,7 @@
           });
         };
 
-        attachOriginalPdfDownload('#download-cv-btn, #modal-download-cv-btn', 'karunakaran_CV.pdf');
+        attachOriginalPdfDownload('#download-cv-btn', 'karunakaran_CV.pdf');
         attachOriginalPdfDownload('#hero-download-certs-btn, #download-certs-btn', 'certifications.pdf');
       } catch (err) {
         console.error('Portfolio initialization error:', err);
@@ -1083,4 +1092,4 @@
     });
   </script>
 </body>
-</html>
+</html><script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b092f5a1559adef6d99c963" data-netlify-site-id="bcc26b67-8fe2-4729-8044-e196c6fa3faa" data-agent-runner-id="6b092cf3e4268f78a8074be2"></script>
